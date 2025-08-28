@@ -15,9 +15,9 @@ let transporter = nodemailer.createTransport({
 const sendMailToRegister = (userMail, token) => {
 
     let mailOptions = {
-        from: 'tutorias.esfot@gmail.com',
+        from: 'Tickets.esfot@gmail.com',
         to: userMail,
-        subject: "Confirmación de cuenta para acceder a la plataforma de tutorías",
+        subject: "Confirmación de cuenta para acceder a la plataforma de Tickets",
         html: `
         <div style="font-family: Verdana, sans-serif; max-width: 600px; margin: auto; border: 1px solid #e0e0e0; padding: 20px; text-align: center;">
         <h2 style="color: #81180aff; font-weight: bold;">¡Bienvenido/a!</h2>
@@ -27,7 +27,7 @@ const sendMailToRegister = (userMail, token) => {
         <p style="font-size: 12px; color: #1b1a1aff; word-break: break-all;">${process.env.URL_FRONTEND}confirmar/${token}</p>
         <hr style="border: 0; border-top: 1px solid #424040ff; margin: 20px 0;">
         <footer style="font-size: 12px; color: #999;">
-        <p>&copy; 2025 ESFOT Tutorías. Todos los derechos reservados.</p>
+        <p>&copy; 2025 ESFOT Tickets. Todos los derechos reservados.</p>
         </footer>
         </div>
         `
@@ -44,15 +44,15 @@ const sendMailToRegister = (userMail, token) => {
 
 const sendMailToRecoveryPassword = async(userMail,token)=>{
     let info = await transporter.sendMail({
-    from: 'tutorias.esfot@gmail.com',
+    from: 'Tickets.esfot@gmail.com',
     to: userMail,
     subject: "Correo para restablecer tu contraseña",
     html: `
-    <h1>PLATAFORMA DE GESTION DE TUTORIAS😎</h1>
+    <h1>PLATAFORMA DE GESTION DE TicketS😎</h1>
     <hr>
     <a href=${process.env.URL_FRONTEND}reset/${token}>Haz clic para reestablecer tu contraseña</a>
     <hr>
-    <footer>2025 - TUTORIAS ESFOT - Todos los derechos reservados.</footer>
+    <footer>2025 - TicketS ESFOT - Todos los derechos reservados.</footer>
     `
     });
     console.log("Mensaje enviado satisfactoriamente: ", info.messageId);
@@ -61,18 +61,18 @@ const sendMailToRecoveryPassword = async(userMail,token)=>{
 //Enviar correo de confirmacion de cuenta a los docentes
 const sendMailToOwner = async(userMail,password)=>{
     let info = await transporter.sendMail({
-    from: 'tutorias.esfot@gmail.com',
+    from: 'Tickets.esfot@gmail.com',
     to: userMail,
     subject: "Registro del docente en la plataforma",
     html: `
-    <h1>Tutorias ESFOT</h1>
+    <h1>Tickets ESFOT</h1>
     <hr>
     <p>La plataforma le da la más cordial bienvenida a la plataforma. Sus credenciales otorgadas son las siguientes:</p>
     <p>Correo electrónico: ${userMail}</p>
     <p>Contraseña de acceso: ${password}</p>
     <a href=${process.env.URL_FRONTEND}login>Haz clic en el siguiente enlace para iniciar sesión</a>
     <hr>
-    <footer>2025 - TUTORIAS ESFOT - Todos los derechos reservados.</footer>
+    <footer>2025 - TicketS ESFOT - Todos los derechos reservados.</footer>
     `
     });
     console.log("Mensaje enviado satisfactoriamente: ", info.messageId);

@@ -4,9 +4,8 @@ import dotenv from 'dotenv'
 import cors from 'cors';
 import { registrarEmpleado } from './controllers/empleado_controller.js'
 import routerEmpleado from './routers/empleado_routes.js'
-import routerDocente from "./routers/docente_routes.js"
 import routerCliente from "./routers/cliente_routes.js"
-import routerTutorias from './routers/tutorias_routes.js';
+import routerTickets from './routers/ticket_routes.js';
 import cloudinary from 'cloudinary'
 import fileUpload from "express-fileupload"
 
@@ -43,8 +42,8 @@ app.use('/api',routerDocente)
 // Rutas para Clientes
 app.use('/api',routerCliente)
 
-//Rutas para tutorias
-app.use('/api',routerTutorias)
+//Rutas para Tickets
+app.use('/api',routerTickets)
 
 // Manejo de una ruta que no sea encontrada
 app.use((req,res)=>res.status(404).send("Endpoint no encontrado - 404"))
